@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>像素肖像馆</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <div class="page active" id="page-upload">
+    <div class="header">
+      <h1>像素肖像馆</h1>
+      <p class="subtitle">上传一张照片，变成像素艺术</p>
+    </div>
+    <div class="upload-area" id="uploadArea">
+      <div class="icon">📷</div>
+      <div class="text">点击上传或拍照</div>
+      <div class="hint">支持 JPG / PNG，手机可拍照</div>
+    </div>
+    <input type="file" id="fileInput" accept="image/*" capture="environment">
+    <div class="samples">
+      <div class="samples-title">或试试示例图片</div>
+      <div class="samples-grid" id="samplesGrid"></div>
+    </div>
+  </div>
+  <div class="page" id="page-crop">
+    <div class="nav-bar">
+      <button class="back-btn" onclick="showPage('upload')">← 返回</button>
+      <span class="title">裁剪图片</span>
+    </div>
+    <div class="crop-hint">拖动调整位置，双指缩放</div>
+    <div class="crop-container" id="cropContainer"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="cropConfirmBtn">确认裁剪</button>
+    </div>
+  </div>
+  <div class="page" id="page-edit">
+    <div class="nav-bar">
+      <button class="back-btn" onclick="showPage('crop')">← 返回</button>
+      <span class="title">编辑像素画</span>
+    </div>
+    <div class="edit-layout">
+      <div class="preview-container">
+        <div class="preview-label">预览效果</div>
+        <canvas id="previewCanvas" width="512" height="512"></canvas>
+      </div>
+      <div class="control-panel">
+        <div class="control-group">
+          <div class="control-title">像素风格</div>
+          <div class="style-selector" id="styleSelector"></div>
+        </div>
+        <div class="control-group">
+          <div class="control-title">像素粒度</div>
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>尺寸</span>
+              <span class="value" id="sizeValue">32 x 32</span>
+            </div>
+            <input type="range" class="slider" id="sizeSlider" min="16" max="128" value="32">
+          </div>
+        </div>
+        <div class="control-group">
+          <div class="control-title">调色板</div>
+          <div class="palette-selector" id="paletteSelector"></div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="resetToHome()">重新开始</button>
+        <button class="btn btn-secondary" onclick="showPage('crop')">重新裁剪</button>
+        <button class="btn btn-primary" id="generateBtn">生成作品</button>
+      </div>
+    </div>
+  </div>
+  <div class="page" id="page-result">
+    <div class="nav-bar">
+      <button class="back-btn" onclick="showPage('edit')">← 返回</button>
+      <span class="title">你的像素肖像</span>
+    </div>
+    <div class="result-container">
+      <canvas id="resultCanvas" width="512" height="512"></canvas>
+      <div class="result-info" id="resultInfo"></div>
+    </div>
+    <div class="control-panel" style="margin-top:20px">
+      <div class="control-group">
+        <div class="control-title">下载尺寸</div>
+        <div class="download-options" id="downloadOptions"></div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="resetToHome()">重新开始</button>
+      <button class="btn btn-primary" id="shareBtn">分享</button>
+    </div>
+  </div>
+  <div class="loading" id="loading">
+    <div class="loading-spinner"></div>
+    <div class="loading-text" id="loadingText">正在生成...</div>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+<script src="js/palettes.js"></script>
+<script src="js/pixelator.js"></script>
+<script src="js/crop.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
