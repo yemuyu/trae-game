@@ -75,7 +75,7 @@ const PALETTES = {
 const STYLES = {
   '8bit': { name: '8bit', label: '8bit', defaultSize: 32, defaultPalette: 'nes', minSize: 16, maxSize: 64 },
   '16bit': { name: '16bit', label: '16bit', defaultSize: 64, defaultPalette: 'auto', minSize: 32, maxSize: 128 },
+  'hd': { name: 'hd', label: '高清', defaultSize: 128, defaultPalette: 'auto', minSize: 64, maxSize: 256 },
   'gameboy': { name: 'gameboy', label: 'GameBoy', defaultSize: 48, defaultPalette: 'gameboy', minSize: 24, maxSize: 96 },
   'rpg': { name: 'rpg', label: 'RPG', defaultSize: 48, defaultPalette: 'auto', minSize: 32, maxSize: 64 },
-  'hd': { name: 'hd', label: '高清', defaultSize: 128, defaultPalette: 'auto', minSize: 64, maxSize: 256 },
 };
