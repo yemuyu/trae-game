@@ -178,7 +178,7 @@ function updatePreview() {
   const ctx = previewCanvas.getContext('2d');
   ctx.imageSmoothingEnabled = false;
   ctx.clearRect(0, 0, 512, 512);
-  const colorCount = state.currentStyle === '16bit' ? 64 : 32;
+  const colorCount = state.currentStyle === '16bit' ? 64 : (state.currentStyle === 'hd' ? 128 : 32);
   const result = pixelate(state.croppedCanvas, {
     pixelSize: state.currentSize,
     paletteKey: state.currentPalette,
